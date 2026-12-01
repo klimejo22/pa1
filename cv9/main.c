@@ -39,6 +39,22 @@ void db_add(database *db, int rok, char *sku, char *al, char *skl) {
     db->size++;
 }
 
+int najdi_zacatek(char *s) {
+    int i = 0;
+    char c;
+
+    for (;;) {
+        c=s[i];
+        if (c == 0) return -1;
+        if (!isspace(c)) return i;
+        i++;
+    }
+}
+
+int najdi_konec(char *s) {
+
+}
+
 void nactiRadek() {
     char *response = NULL;
     size_t len;
@@ -51,6 +67,14 @@ void nactiRadek() {
     if (response[ret-1]=='\n') {
         response[ret-1] = 0;
     }
+    int b1 = najdi_zacatek(response);
+    int e1 = najdi_konec(response + b1);
+    int b2 = najdi_zacatek(response + e1);
+    int e2 = najdi_konec(response + b2);
+    int b3 = najdi_zacatek(response + e2);
+    int e3 = najdi_konec(response + b3);
+    int b4 = najdi_zacatek(response + e3);
+    int e4 = najdi_konec(response + b4);
     printf("ret=%ld resp=%p len=%lu resp=>%s<\n", ret, response, len, response);
     free(response);
 
