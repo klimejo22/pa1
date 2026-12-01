@@ -55,7 +55,7 @@ int najdi_konec(char *s) {
 
 }
 
-void nactiRadek() {
+void nactiRadek(database *db) {
     char *response = NULL;
     size_t len;
     ssize_t ret;
