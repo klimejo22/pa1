@@ -12,14 +12,40 @@ struct double_linked_list {
     node_t *last;
     unsigned size;
 };
+
+// --- Funkce dll ---
 void listCreate(double_linked_list *l) {
     l->first = NULL;
     l->last = NULL;
     l->size = 0;
 }
+
+void listAddFront(double_linked_list *l, int val) {
+    l->size++;
+    if (l->size == 1) {
+        // Nastaveni node
+        node_t *n = (node_t *)malloc(sizeof(node_t));
+        n->value = val;
+        n->next = NULL;
+        n->prev = NULL;
+
+        // Pridani node
+        l->first = n;
+        l->last = n;
+        return;
+    }
+    node_t *n = (node_t *)malloc(sizeof(node_t));
+    n->value = val;
+    n->next = l->first;
+    n->prev = NULL;
+    l->first = n;
+
+}
+
+// ------------------
 int main() {
     double_linked_list l1;
     listCreate(&l1);
-    
+
     return 0;
 }
