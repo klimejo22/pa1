@@ -41,6 +41,27 @@ void listAddFront(double_linked_list *l, int val) {
     l->first = n;
 
 }
+void listAddBack (double_linked_list *l, int val) {
+    l->size++;
+    if (l->size == 1) {
+        // Nastaveni node
+        node_t *n = (node_t *)malloc(sizeof(node_t));
+        n->value = val;
+        n->next = NULL;
+        n->prev = NULL;
+
+        // Pridani node
+        l->first = n;
+        l->last = n;
+        return;
+    }
+
+    node_t *n = (node_t *)malloc(sizeof(node_t));
+    n->value = val;
+    n->next = NULL;
+    n->prev = l->last;
+    l->last = n;
+}
 
 void listPrint(double_linked_list *l){
     node_t *n = l->first;
