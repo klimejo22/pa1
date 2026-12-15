@@ -72,6 +72,16 @@ void listPrint(double_linked_list *l){
     printf("\n");
 }
 
+listDelete (double_linked_list *l) {
+    node_t *n = l->first;
+    node_t *old;
+    while (n != NULL) {
+        old = n;
+        n = n->next;
+        free(old);
+    }
+}
+
 // ------------------
 int main() {
     double_linked_list l1;
