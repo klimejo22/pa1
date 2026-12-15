@@ -11,7 +11,7 @@ struct double_linked_list {
     node_t *first;
     node_t *last;
     unsigned size;
-}
+};
 void listCreate(double_linked_list *l) {
     l->first = NULL;
     l->last = NULL;
