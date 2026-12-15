@@ -42,6 +42,15 @@ void listAddFront(double_linked_list *l, int val) {
 
 }
 
+void listPrint(double_linked_list *l){
+    node_t *n = l->first;
+    while (n != NULL) {
+        print("%d ", n->value);
+        n = n->next;
+    }
+    printf("\n");
+}
+
 // ------------------
 int main() {
     double_linked_list l1;
